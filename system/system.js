@@ -15,6 +15,47 @@
     ? {price: '85 000 ₽', usd: '($1 000) ', sale: '3 000 ₽', total: '90 000 ₽'}
     : {price: '60 000 ₽', usd: '', sale: '2 000 ₽', total: '60 000 ₽'};
 
+  // ---------- трекинг персональных ссылок (?r=s60-01): открытие, слайд/секция, play, время → наш сервер /akt/ ----------
+  // Всё в try: если сервер не ответил, сайт работает как обычно (sendBeacon не ждёт ответа).
+  var TR = (function () {
+    var E = 'https://78-17-198-155.sslip.io/akt/e';
+    var m = /[?&]r=([\w\-]{1,30})/.exec(location.search), r = m ? m[1] : '';
+    var rid = function () { return Math.random().toString(36).slice(2, 12) + Date.now().toString(36).slice(-4); };
+    var did = ''; try { did = localStorage.getItem('ak_did') || ''; if (!did) { did = rid(); localStorage.setItem('ak_did', did); } } catch (e) { did = 'x' + rid(); }
+    var sid = rid(), dev = 'd', maxN = 0, act = 0, lastT = Date.now(), vis = !document.hidden, played = {}, sentT = 0;
+    function secs() { var n = Date.now(); if (vis) act += n - lastT; lastT = n; return Math.round(act / 1000); }
+    function send(ev, o) {
+      try {
+        var d = {r: r, plan: plan, ev: ev, sid: sid, did: did, dev: dev, t: secs()};
+        for (var k in o) d[k] = o[k];
+        sentT = d.t;
+        var b = JSON.stringify(d);
+        if (navigator.sendBeacon && navigator.sendBeacon(E, b)) return;
+        if (window.fetch) fetch(E, {method: 'POST', body: b, keepalive: true, mode: 'no-cors'}).catch(function () {});
+      } catch (e) {}
+    }
+    try {
+      document.addEventListener('visibilitychange', function () {
+        secs(); vis = !document.hidden;
+        if (!vis) send('leave', {});
+      });
+      setInterval(function () { if (vis && secs() - sentT >= 30) send('hb', {}); }, 15000);
+    } catch (e) {}
+    return {
+      open: function (d, n, of) { dev = d; maxN = n; send('open', {n: n, of: of}); },
+      at: function (n, of) { if (n > maxN) { maxN = n; send('slide', {n: n, of: of}); } },
+      videos: function (root) {
+        try {
+          root.addEventListener('play', function (e) {
+            var v = e.target; if (!v || v.tagName !== 'VIDEO' || v.classList.contains('auto')) return;
+            var mm = /([\w\-]+)\.mp4/.exec(v.currentSrc || v.getAttribute('src') || v.getAttribute('data-src') || ''), name = mm ? mm[1] : '?';
+            if (!played[name]) { played[name] = 1; send('play', {v: name}); }
+          }, true);
+        } catch (e) {}
+      }
+    };
+  })();
+
   var css = `
 #ak-root{--bg:#0B0A14;--ink:#F4F2FB;--mute:#8E8AA3;--soft:#B9B5CC;--acc:#A99BFF;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.12);
   background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;-webkit-text-size-adjust:100%}
@@ -285,7 +326,7 @@
  <div class="types">
   <div class="type"><p class="lbl">01 · Аватар</p><div class="vids">${vid('dva-klika', 'Турагент в 2 клика', 'Аватар эксперта', 'Аватар')}${vid('turvizor', 'Где смотреть цены', '2 500 просмотров', 'Аватар')}</div></div>
   <div class="type"><p class="lbl">02 · Мультики</p><div class="vids">${vid('overbuk', 'Овербукинг', '61 500 просмотров', 'Мультик')}${vid('zaezd', 'Заселение', '3 600 просмотров', 'Мультик')}</div></div>
-  <div class="type"><p class="lbl hot">03 · Нарезка + голос</p><div class="vids">${vid('vtornik', 'Вторник', 'Нарезка + голос', 'Нарезка + голос')}${vid('thai', 'Таиланд зимой', 'Нарезка + голос', 'Нарезка + голос')}</div></div>
+  <div class="type"><p class="lbl hot">03 · Нарезка + ваш AI-голос</p><div class="vids">${vid('vtornik', 'Вторник', 'Озвучка вашим AI-голосом', 'AI-голос')}${vid('thai', 'Таиланд зимой', 'Диктовать ничего не нужно', 'AI-голос')}</div></div>
  </div>
 </div></section>
 
@@ -419,8 +460,13 @@
     // плавное появление блоков (по прокрутке, чтобы при быстром скролле ничего не осталось невидимым)
     var els = Array.prototype.slice.call(root.querySelectorAll('.rise'));
     var sticky = root.querySelector('.sticky'), finalS = root.querySelector('.final');
+    // трекинг: номер самой дальней видимой секции (считаем только показанные на этом экране)
+    var secs = Array.prototype.slice.call(root.querySelectorAll('section.s')).filter(function (s) { try { return getComputedStyle(s).display !== 'none'; } catch (e) { return true; } });
+    var reached = function () { var vh = window.innerHeight || 800, n = 0; for (var i = 0; i < secs.length; i++) if (secs[i].getBoundingClientRect().top < vh * 0.5) n = i + 1; return Math.max(n, 1); };
+    TR.open('d', reached(), secs.length); TR.videos(root);
     var onScroll = function () {
       var vh = window.innerHeight || 800;
+      try { TR.at(reached(), secs.length); } catch (e) {}
       els = els.filter(function (e) {
         if (e.getBoundingClientRect().top < vh * 0.92) { e.classList.add('in'); return false; }
         return true;
@@ -492,7 +538,7 @@
 
     var track = root.querySelector('.track'), cs = root.querySelectorAll('.cs'), boxes = root.querySelectorAll('.cbox'), cws = root.querySelectorAll('.cw');
     var pd = root.querySelectorAll('.pdots i'), pv = root.querySelector('.pv'), nx = root.querySelector('.nx'), hint = root.querySelector('.hint');
-    var cur = -1;
+    var cur = -1, opened = 0;
     function fit() {
       var w = Math.min(window.innerWidth, 560) - 20, s = w / 1080;
       for (var i = 0; i < cws.length; i++) { cws[i].style.transform = 'scale(' + s + ')'; boxes[i].style.width = w + 'px'; boxes[i].style.height = (1350 * s) + 'px'; }
@@ -500,6 +546,7 @@
     }
     function activate(i) {
       if (i === cur) return; cur = i;
+      try { if (!opened) { opened = 1; TR.open('m', i + 1, cs.length); TR.videos(root); } else TR.at(i + 1, cs.length); } catch (e) {}
       for (var k = 0; k < pd.length; k++) pd[k].classList.toggle('on', k === i);
       pv.disabled = i === 0; nx.disabled = i === cs.length - 1;
       if (i > 0) hint.style.visibility = 'hidden';
