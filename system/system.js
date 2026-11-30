@@ -4,6 +4,12 @@
 (function () {
   var M = 'https://mikhailbulgakov03-hue.github.io/alina-media/system/m/';
   var TG = 'https://t.me/mike_bulgakov';
+  // два тарифа: akmedia.cc/system (60 000 ₽) и akmedia.cc/system2 (85 000 ₽); выбор по data-plan у #ak-root или по адресу
+  var rootEl = document.getElementById('ak-root');
+  var plan = (rootEl && rootEl.getAttribute('data-plan')) || (/system2/.test(location.pathname) || /[?&]plan=85/.test(location.search) ? '85' : '60');
+  var P = plan === '85'
+    ? {price: '85 000 ₽', usd: '($1 000)', sale: '3 000 ₽', total: '90 000 ₽'}
+    : {price: '60 000 ₽', usd: '', sale: '2 000 ₽', total: '60 000 ₽'};
 
   var css = `
 #ak-root{--bg:#0B0A14;--ink:#F4F2FB;--mute:#8E8AA3;--soft:#B9B5CC;--acc:#A99BFF;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.12);
@@ -176,7 +182,7 @@
  <div class="g c2">
   <div class="card"><h3>Контент-план</h3></div>
   <div class="card"><h3>Сценарии и производство</h3></div>
-  <div class="card"><h3>Публикации</h3></div>
+  <div class="card"><h3>Публикации</h3><p class="tx">Сначала в пробные Reels. Залетел, переносим в ленту</p></div>
   <div class="card hot"><h3>Кодовое слово и воронка</h3></div>
  </div>
  <p class="note">→ От вас только экспертиза и согласование</p>
@@ -264,15 +270,15 @@
  <div class="offer">
   <div class="card hot" style="justify-content:center;gap:16px">
    <p class="eb">Стоимость</p>
-   <p class="price">60 000 ₽</p>
-   <p class="tx" style="font-weight:600">в месяц, всё под ключ</p>
+   <p class="price">${P.price}</p>
+   <p class="tx" style="font-weight:600">${P.usd ? P.usd + ' ' : ''}в месяц, всё под ключ</p>
   </div>
   <div class="card" style="padding:8px 0;gap:0">
    <div class="li"><p class="n">01</p><p class="t">Анализ аудитории и конкурентов</p></div>
    <div class="li"><p class="n">02</p><p class="t">Мини-продукт для первой покупки</p></div>
    <div class="li"><p class="n">03</p><p class="t">Воронка: кодовое слово и бот</p></div>
    <div class="li on"><p class="n">04</p><p class="t">30+ Reels + 30 каруселей</p></div>
-   <div class="li"><p class="n">05</p><p class="t">Выкладка по контент-плану</p></div>
+   <div class="li"><p class="n">05</p><p class="t">Выкладка в пробные, залёты в ленту</p></div>
    <div class="li"><p class="n">06</p><p class="t">Дашборд с лидами и выручкой</p></div>
   </div>
  </div>
@@ -285,8 +291,8 @@
  <div class="chain">
   <div class="card"><p class="cn">200 000</p><p class="cl">просмотров за месяц</p></div><span class="arr">→</span>
   <div class="card"><p class="cn">600</p><p class="cl">человек в боте</p></div><span class="arr">→</span>
-  <div class="card"><p class="cn">30</p><p class="cl">продаж по 2 000 ₽</p></div><span class="arr">→</span>
-  <div class="card hot"><p class="cn">60 000 ₽</p><p class="cl">месяц окупился</p></div>
+  <div class="card"><p class="cn">30</p><p class="cl">продаж по ${P.sale}</p></div><span class="arr">→</span>
+  <div class="card hot"><p class="cn">${P.total}</p><p class="cl">месяц окупился</p></div>
  </div>
  <p class="note">→ Это около 6 700 просмотров на ролик. Виральность не нужна</p>
  <p class="small">Цифры для ориентира, не гарантия результата</p>
