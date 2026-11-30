@@ -59,6 +59,8 @@
 #ak-root .vids{display:flex;gap:12px}
 #ak-root .vid{display:flex;flex-direction:column;gap:4px;width:170px}
 #ak-root .vid video{width:170px;height:302px;object-fit:cover;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:#000;display:block}
+#ak-root video:fullscreen{object-fit:contain!important;width:100%!important;height:100%!important;border-radius:0!important;border:0!important;background:#000!important}
+#ak-root video:-webkit-full-screen{object-fit:contain!important;width:100%!important;height:100%!important;border-radius:0!important;border:0!important;background:#000!important}
 #ak-root .cap{font-size:14px;font-weight:700}
 #ak-root .sub{font-size:12px;color:#8E8AA3}
 #ak-root .phone{width:262px;height:566px;border-radius:38px;border:7px solid #26233A;background:#000;overflow:hidden;box-shadow:0 24px 90px rgba(90,72,220,.35);flex:none}
