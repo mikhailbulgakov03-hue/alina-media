@@ -42,7 +42,20 @@
       setInterval(function () { if (vis && secs() - sentT >= 30) send('hb', {}); }, 15000);
     } catch (e) {}
     return {
-      open: function (d, n, of) { dev = d; maxN = n; send('open', {n: n, of: of}); },
+      open: function (d, n, of) {
+        dev = d; maxN = n;
+        // устройство: экран (по нему видно модель iPhone), часовой пояс, язык
+        var x = {n: n, of: of};
+        try { x.sw = screen.width; x.sh = screen.height; x.dpr = window.devicePixelRatio || 1; x.tz = Intl.DateTimeFormat().resolvedOptions().timeZone; x.lang = navigator.language; } catch (e) {}
+        send('open', x);
+        // Android Chrome отдаёт модель телефона только так (асинхронно)
+        try {
+          if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues)
+            navigator.userAgentData.getHighEntropyValues(['model', 'platformVersion']).then(function (h) {
+              if (h && (h.model || h.platformVersion)) send('info', {model: h.model || '', pv: h.platformVersion || ''});
+            }).catch(function () {});
+        } catch (e) {}
+      },
       at: function (n, of) { if (n > maxN) { maxN = n; send('slide', {n: n, of: of}); } },
       videos: function (root) {
         try {
