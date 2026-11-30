@@ -551,14 +551,14 @@
 
     var track = root.querySelector('.track'), cs = root.querySelectorAll('.cs'), boxes = root.querySelectorAll('.cbox'), cws = root.querySelectorAll('.cw');
     var pd = root.querySelectorAll('.pdots i'), pv = root.querySelector('.pv'), nx = root.querySelector('.nx'), hint = root.querySelector('.hint');
-    var cur = -1, opened = 0;
+    var cur = -1, opened = 0, lock = false;
     function fit() {
       // ширина экрана меняется при повороте телефона: пересчитываем всё заново и возвращаемся на текущий слайд
       var vw = document.documentElement.clientWidth || window.innerWidth, vh = window.innerHeight;
       var w = Math.min(vw - 20, 560, Math.round((vh - 110) * 1080 / 1350)), s = w / 1080;
       for (var i = 0; i < cws.length; i++) { cws[i].style.transform = 'scale(' + s + ')'; boxes[i].style.width = w + 'px'; boxes[i].style.height = (1350 * s) + 'px'; }
       for (var j = 0; j < cs.length; j++) { cs[j].style.flex = '0 0 ' + vw + 'px'; cs[j].style.width = vw + 'px'; cs[j].style.display = 'flex'; cs[j].style.justifyContent = 'center'; cs[j].style.padding = '0'; }
-      if (cur >= 0) { track.style.scrollSnapType = 'none'; track.scrollLeft = cur * vw; track.style.scrollSnapType = ''; }
+      if (cur >= 0) { track.style.scrollSnapType = 'none'; track.scrollLeft = cur * vw; requestAnimationFrame(function () { track.scrollLeft = cur * vw; track.style.scrollSnapType = ''; }); }
     }
     function activate(i) {
       if (i === cur) return; cur = i;
@@ -575,7 +575,7 @@
     }
     function idx() { return Math.round(track.scrollLeft / track.clientWidth); }
     var t = null;
-    track.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(function () { activate(idx()); }, 80); }, {passive: true});
+    track.addEventListener('scroll', function () { if (lock) return; clearTimeout(t); t = setTimeout(function () { if (!lock) activate(idx()); }, 80); }, {passive: true});
     pv.addEventListener('click', function () { track.scrollTo({left: (idx() - 1) * track.clientWidth, behavior: 'smooth'}); });
     nx.addEventListener('click', function () { track.scrollTo({left: (idx() + 1) * track.clientWidth, behavior: 'smooth'}); });
     var vs = root.querySelectorAll('.vid video');
@@ -584,9 +584,10 @@
       v.addEventListener('click', function () { if (!v.getAttribute('src')) v.src = v.getAttribute('data-src'); });
     });
     var rt = null;
-    var refit = function () { clearTimeout(rt); rt = setTimeout(fit, 120); };
+    var lt = null;
+    var refit = function () { lock = true; clearTimeout(rt); clearTimeout(lt); rt = setTimeout(fit, 150); lt = setTimeout(function () { fit(); lock = false; }, 700); };
     window.addEventListener('resize', refit);
-    window.addEventListener('orientationchange', function () { setTimeout(fit, 300); setTimeout(fit, 800); });
+    window.addEventListener('orientationchange', refit);
     fit(); activate(0);
   }
 
