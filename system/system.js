@@ -277,7 +277,7 @@
    <div class="li"><p class="n">01</p><p class="t">Анализ аудитории и конкурентов</p></div>
    <div class="li"><p class="n">02</p><p class="t">Мини-продукт для первой покупки</p></div>
    <div class="li"><p class="n">03</p><p class="t">Воронка: кодовое слово и бот</p></div>
-   <div class="li on"><p class="n">04</p><p class="t">30+ Reels + 30 каруселей</p></div>
+   <div class="li on"><p class="n">04</p><p class="t">30–60 Reels + 30 каруселей</p></div>
    <div class="li"><p class="n">05</p><p class="t">Выкладка в пробные, залёты в ленту</p></div>
    <div class="li"><p class="n">06</p><p class="t">Дашборд с лидами и выручкой</p></div>
   </div>
