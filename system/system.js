@@ -102,6 +102,7 @@
 #ak-root .btn{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(140deg,#6A57E8 0%,#3B2FA6 100%);color:#fff;font-weight:700;font-size:22px;padding:20px 38px;border-radius:999px;box-shadow:0 18px 50px rgba(90,72,220,.45)}
 #ak-root .nick{font-size:34px;font-weight:800;color:var(--acc)}
 #ak-root .sticky{display:none}
+#ak-root .swipe{display:none;font-size:13px;color:var(--mute)}
 #ak-root .rise{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 #ak-root .rise.in{opacity:1;transform:none}
 
@@ -131,6 +132,8 @@
  /* ролики — лента с прокруткой вбок */
  #ak-root .types{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:4px 20px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
  #ak-root .types::-webkit-scrollbar{display:none}
+ #ak-root .types::before,#ak-root .types::after{content:'';flex:0 0 8px}
+ #ak-root .types{padding-left:0!important;padding-right:0!important}
  #ak-root .type{display:contents}
  #ak-root .type > .lbl{display:none}
  #ak-root .vids{display:contents}
@@ -172,7 +175,6 @@
  #ak-root .sticky{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483000;justify-content:center;align-items:center;gap:8px;padding:16px;border-radius:999px;background:linear-gradient(140deg,#6A57E8 0%,#3B2FA6 100%);color:#fff;font-weight:700;font-size:16px;box-shadow:0 12px 40px rgba(0,0,0,.5);transform:translateY(160%);transition:transform .35s ease}
  #ak-root .sticky.show{transform:none}
 }
-#ak-root .swipe{display:none;font-size:13px;color:var(--mute)}
 `;
 
   function vid(name, cap, sub, type) {
