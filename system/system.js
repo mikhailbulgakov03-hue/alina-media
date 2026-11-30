@@ -283,8 +283,8 @@
  <h2>Контент, после которого пишут, <span class="dim">а не только лайкают</span></h2>
  <p class="swipe">Листайте вбок →</p>
  <div class="types">
-  <div class="type"><p class="lbl">01 · Мультики</p><div class="vids">${vid('overbuk', 'Овербукинг', '61 500 просмотров', 'Мультик')}${vid('zaezd', 'Заселение', '3 600 просмотров', 'Мультик')}</div></div>
-  <div class="type"><p class="lbl">02 · Аватар</p><div class="vids">${vid('dva-klika', 'Турагент в 2 клика', 'Аватар эксперта', 'Аватар')}${vid('turvizor', 'Где смотреть цены', '2 500 просмотров', 'Аватар')}</div></div>
+  <div class="type"><p class="lbl">01 · Аватар</p><div class="vids">${vid('dva-klika', 'Турагент в 2 клика', 'Аватар эксперта', 'Аватар')}${vid('turvizor', 'Где смотреть цены', '2 500 просмотров', 'Аватар')}</div></div>
+  <div class="type"><p class="lbl">02 · Мультики</p><div class="vids">${vid('overbuk', 'Овербукинг', '61 500 просмотров', 'Мультик')}${vid('zaezd', 'Заселение', '3 600 просмотров', 'Мультик')}</div></div>
   <div class="type"><p class="lbl hot">03 · Нарезка + голос</p><div class="vids">${vid('vtornik', 'Вторник', 'Нарезка + голос', 'Нарезка + голос')}${vid('thai', 'Таиланд зимой', 'Нарезка + голос', 'Нарезка + голос')}</div></div>
  </div>
 </div></section>
@@ -453,5 +453,90 @@
       v.addEventListener('click', function () { if (!v.getAttribute('src')) load(v); });
     });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+
+  // ---------- телефон: карусель 4:5 (слайды из Claude Design, собираются в mobile.js) ----------
+  function bootMobile() {
+    var root = document.getElementById('ak-root');
+    var D = window.AK_MOBILE;
+    var st = document.createElement('style');
+    st.textContent = D.css + `
+#ak-root.mob{background:#0B0A14;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:16px 0 96px;font-family:Inter,-apple-system,Arial,sans-serif;color:#F4F2FB;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+#ak-root.mob *{box-sizing:border-box}
+#ak-root .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#ak-root .track::-webkit-scrollbar{display:none}
+#ak-root .cs{flex:0 0 100vw;scroll-snap-align:center;padding:0 10px}
+#ak-root .cbox{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+#ak-root .cw{width:1080px;height:1350px;transform-origin:0 0}
+#ak-root .nav{display:flex;align-items:center;justify-content:center;gap:16px}
+#ak-root .nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font-size:22px;line-height:1}
+#ak-root .nav button[disabled]{opacity:.3}
+#ak-root .pdots{display:flex;gap:5px;align-items:center}
+#ak-root .pdots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.25);display:block;transition:width .25s,background .25s}
+#ak-root .pdots i.on{width:18px;background:#A99BFF}
+#ak-root .hint{text-align:center;font-size:13px;color:#8E8AA3;margin-top:-4px}
+#ak-root .tgb{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483000;display:block;text-align:center;padding:16px;border-radius:999px;background:linear-gradient(140deg,#6A57E8 0%,#3B2FA6 100%);color:#fff;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+#ak-root video:fullscreen,#ak-root video:-webkit-full-screen{object-fit:contain!important}
+`;
+    document.head.appendChild(st);
+    var fill = function (h) {
+      return h.split('{{M}}').join(M).split('{{PRICE}}').join(P.price).split('{{USD}}').join(P.usd)
+              .split('{{SALE}}').join(P.sale).split('{{TOTAL}}').join(P.total);
+    };
+    var dots = '';
+    for (var i = 0; i < D.slides.length; i++) dots += '<i></i>';
+    root.className = 'mob';
+    root.innerHTML = '<div class="track">' + D.slides.map(function (h) { return '<div class="cs"><div class="cbox">' + fill(h).replace(/^<div class="cs"><div class="cw">/, '<div class="cw">').replace(/<\/div><\/div>$/, '</div>') + '</div></div>'; }).join('') + '</div>' +
+      '<div class="nav"><button class="pv" aria-label="Назад">‹</button><span class="pdots">' + dots + '</span><button class="nx" aria-label="Дальше">›</button></div>' +
+      '<p class="hint">Листайте вбок</p>' +
+      '<a class="tgb" href="' + TG + '" target="_blank" rel="noopener">Написать в Telegram →</a>';
+    document.title = 'Контент-система для экспертов · AK|MEDIA';
+
+    var track = root.querySelector('.track'), cs = root.querySelectorAll('.cs'), boxes = root.querySelectorAll('.cbox'), cws = root.querySelectorAll('.cw');
+    var pd = root.querySelectorAll('.pdots i'), pv = root.querySelector('.pv'), nx = root.querySelector('.nx'), hint = root.querySelector('.hint');
+    var cur = -1;
+    function fit() {
+      var w = Math.min(window.innerWidth, 560) - 20, s = w / 1080;
+      for (var i = 0; i < cws.length; i++) { cws[i].style.transform = 'scale(' + s + ')'; boxes[i].style.width = w + 'px'; boxes[i].style.height = (1350 * s) + 'px'; }
+      if (window.innerWidth > 560) for (var j = 0; j < cs.length; j++) { cs[j].style.flexBasis = window.innerWidth + 'px'; cs[j].style.display = 'flex'; cs[j].style.justifyContent = 'center'; }
+    }
+    function activate(i) {
+      if (i === cur) return; cur = i;
+      for (var k = 0; k < pd.length; k++) pd[k].classList.toggle('on', k === i);
+      pv.disabled = i === 0; nx.disabled = i === cs.length - 1;
+      if (i > 0) hint.style.visibility = 'hidden';
+      root.querySelectorAll('video').forEach(function (v) { if (!cs[i].contains(v)) v.pause(); });
+      [i, i + 1].forEach(function (n) {
+        if (!cs[n]) return;
+        cs[n].querySelectorAll('video[data-src]').forEach(function (v) { if (!v.getAttribute('src')) v.src = v.getAttribute('data-src'); });
+      });
+      cs[i].querySelectorAll('video.auto').forEach(function (v) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); });
+    }
+    function idx() { return Math.round(track.scrollLeft / track.clientWidth); }
+    var t = null;
+    track.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(function () { activate(idx()); }, 80); }, {passive: true});
+    pv.addEventListener('click', function () { track.scrollTo({left: (idx() - 1) * track.clientWidth, behavior: 'smooth'}); });
+    nx.addEventListener('click', function () { track.scrollTo({left: (idx() + 1) * track.clientWidth, behavior: 'smooth'}); });
+    var vs = root.querySelectorAll('.vid video');
+    vs.forEach(function (v) {
+      v.addEventListener('play', function () { vs.forEach(function (o) { if (o !== v) o.pause(); }); });
+      v.addEventListener('click', function () { if (!v.getAttribute('src')) v.src = v.getAttribute('data-src'); });
+    });
+    window.addEventListener('resize', fit);
+    fit(); activate(0);
+  }
+
+  function start() {
+    if (window.matchMedia && window.matchMedia('(max-width: 760px)').matches) {
+      var r = document.getElementById('ak-root'); if (r) { r.style.background = '#0B0A14'; }
+      if (!document.querySelector('meta[name=viewport]')) { var mv = document.createElement('meta'); mv.name = 'viewport'; mv.content = 'width=device-width, initial-scale=1'; document.head.appendChild(mv); }
+      if (!document.getElementById('ak-font')) { var l = document.createElement('link'); l.id = 'ak-font'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap'; document.head.appendChild(l); }
+      var sc = document.createElement('script');
+      sc.src = BASE + 'mobile.js?t=' + Math.floor(Date.now() / 300000);
+      sc.onload = bootMobile;
+      sc.onerror = boot;          // не загрузилось — показываем обычную версию
+      document.body.appendChild(sc);
+    } else boot();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
