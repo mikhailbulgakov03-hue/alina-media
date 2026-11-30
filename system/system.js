@@ -460,7 +460,7 @@
     var D = window.AK_MOBILE;
     var st = document.createElement('style');
     st.textContent = D.css + `
-#ak-root.mob{background:#0B0A14;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:16px 0 96px;font-family:Inter,-apple-system,Arial,sans-serif;color:#F4F2FB;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+#ak-root.mob{background:#0B0A14;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:16px 0 24px;font-family:Inter,-apple-system,Arial,sans-serif;color:#F4F2FB;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 #ak-root.mob *{box-sizing:border-box}
 #ak-root .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 #ak-root .track::-webkit-scrollbar{display:none}
@@ -487,8 +487,7 @@
     root.className = 'mob';
     root.innerHTML = '<div class="track">' + D.slides.map(function (h) { return '<div class="cs"><div class="cbox">' + fill(h).replace(/^<div class="cs"><div class="cw">/, '<div class="cw">').replace(/<\/div><\/div>$/, '</div>') + '</div></div>'; }).join('') + '</div>' +
       '<div class="nav"><button class="pv" aria-label="Назад">‹</button><span class="pdots">' + dots + '</span><button class="nx" aria-label="Дальше">›</button></div>' +
-      '<p class="hint">Листайте вбок</p>' +
-      '<a class="tgb" href="' + TG + '" target="_blank" rel="noopener">Написать в Telegram →</a>';
+      '<p class="hint">Листайте вбок</p>';
     document.title = 'Контент-система для экспертов · AK|MEDIA';
 
     var track = root.querySelector('.track'), cs = root.querySelectorAll('.cs'), boxes = root.querySelectorAll('.cbox'), cws = root.querySelectorAll('.cw');
