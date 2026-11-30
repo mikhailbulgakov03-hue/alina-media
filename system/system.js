@@ -311,13 +311,20 @@
     root.innerHTML = html;
     document.title = 'Контент-система для экспертов · AK|MEDIA';
 
-    var els = root.querySelectorAll('.rise');
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-      }, { threshold: .12 });
-      els.forEach(function (e) { io.observe(e); });
-    } else { els.forEach(function (e) { e.classList.add('in'); }); }
+    // плавное появление блоков; проверяем по прокрутке, чтобы при быстром скролле ничего не осталось невидимым
+    var els = Array.prototype.slice.call(root.querySelectorAll('.rise'));
+    var reveal = function () {
+      var vh = window.innerHeight || 800;
+      els = els.filter(function (e) {
+        var r = e.getBoundingClientRect();
+        if (r.top < vh * 0.92) { e.classList.add('in'); return false; }
+        return true;
+      });
+      if (!els.length) { window.removeEventListener('scroll', reveal); window.removeEventListener('resize', reveal); }
+    };
+    window.addEventListener('scroll', reveal, { passive: true });
+    window.addEventListener('resize', reveal);
+    reveal(); setTimeout(reveal, 300);
 
     // одна видеопримера за раз: включили новое — остальные на паузу
     var vs = root.querySelectorAll('.vid video');
