@@ -486,7 +486,7 @@
     for (var i = 0; i < D.slides.length; i++) dots += '<i></i>';
     root.className = 'mob';
     root.innerHTML = '<div class="track">' + D.slides.map(function (h) { return '<div class="cs"><div class="cbox">' + fill(h).replace(/^<div class="cs"><div class="cw">/, '<div class="cw">').replace(/<\/div><\/div>$/, '</div>') + '</div></div>'; }).join('') + '</div>' +
-      '<div class="nav"><button class="pv" aria-label="Назад">‹</button><span class="pdots">' + dots + '</span><button class="nx" aria-label="Дальше">›</button></div>' +
+      '<div class="nav"><button class="pv" aria-label="Назад">‹</button><button class="nx" aria-label="Дальше">›</button></div>' +
       '<p class="hint">Листайте вбок</p>';
     document.title = 'Контент-система для экспертов · AK|MEDIA';
 
