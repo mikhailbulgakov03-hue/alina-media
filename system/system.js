@@ -69,6 +69,8 @@
 #ak-root h2{font-size:62px;font-weight:800;line-height:1.08;letter-spacing:-.035em}
 #ak-root h3{font-size:30px;font-weight:700;line-height:1.2;letter-spacing:-.01em}
 #ak-root .dim{color:var(--mute)}
+#ak-root .ac{color:#B5A6FF}
+#ak-root .ac2{color:#FFC98F}
 #ak-root .lead{font-size:26px;line-height:1.4;color:var(--soft)}
 #ak-root .note{font-size:24px;font-weight:600;line-height:1.35}
 #ak-root .small{font-size:16px;color:var(--mute);line-height:1.45}
@@ -250,8 +252,14 @@
 </div></section>
 
 <section class="s dk"><div class="w rise">
+ <p class="pill">Наше решение</p>
+ <h1>Система контента, которая <span class="dim">без вашего времени</span> <span class="ac">приносит деньги</span></h1>
+ <p class="lead">Считаем не просмотры, а <b class="ac2">окупаемость</b></p>
+</div></section>
+
+<section class="s dk"><div class="w rise">
  <p class="pill">AK|MEDIA · система для экспертов</p>
- <h1>Откуда сегодня эксперту брать <span class="dim">новых клиентов?</span></h1>
+ <h1>Откуда сегодня эксперту брать <span class="ac">новых клиентов?</span></h1>
  <div class="g c2">
   <div class="card"><p class="eb">Путь 1</p><h3>Платный трафик</h3><p class="tx">Дорого, окупаемость под вопросом (если говорить про СНГ)</p></div>
   <div class="card"><p class="eb">Путь 2</p><h3>Контент</h3><p class="tx">Бесплатные охваты, люди приходят сами</p></div>
@@ -260,7 +268,7 @@
 </div></section>
 
 <section class="s g2 dk"><div class="w rise">
- <h2>Но контент съедает время, <span class="dim">которого у вас нет</span></h2>
+ <h2>Но контент съедает <span class="ac">время</span>, <span class="dim">которого у вас нет</span></h2>
  <div class="g c4 steps">
   <div class="card"><p class="num">01</p><h3>Анализ конкурентов</h3></div>
   <div class="card"><p class="num">02</p><h3>Поиск темы</h3></div>
@@ -275,18 +283,13 @@
 </div></section>
 
 <section class="s g3 dk"><div class="w rise">
- <h1>Вы знаете, что нужно делать. <span class="dim">Просто на это нет времени</span></h1>
+ <h1>Вы знаете, что нужно делать. <span class="dim">Просто на это</span> <span class="ac">нет времени</span></h1>
  <p class="note">→ Мы сделали систему, которая снимает этот выбор</p>
 </div></section>
 
-<section class="s dk"><div class="w rise">
- <p class="pill">Наше решение</p>
- <h1>Система контента, которая <span class="dim">без вашего времени приносит деньги</span></h1>
- <p class="lead">Считаем не просмотры, а окупаемость</p>
-</div></section>
 
 <section class="s g2"><div class="w rise">
- <h2>Как это работает. <span class="dim">Путь от ролика до денег</span></h2>
+ <h2>Как это работает. <span class="dim">Путь от ролика</span> <span class="ac">до денег</span></h2>
  <div class="flow">
   <div class="fr"><p class="k"><span>01</span> Контент</p><p class="v">Reels и карусели каждый день</p></div>
   <div class="fr"><p class="k"><span>02</span> Захват</p><p class="v">Кодовое слово в комментариях</p></div>
@@ -299,7 +302,7 @@
 
 <section class="s dk"><div class="w rise">
  <p class="pill">Шаг 1</p>
- <h2>Разбираемся с воронкой <span class="dim">и продуктом</span></h2>
+ <h2>Разбираемся с <span class="ac">воронкой</span> <span class="dim">и продуктом</span></h2>
  <div class="g c2">
   <div class="card"><p class="eb">Если воронка уже есть</p><h3>Анализируем и докручиваем</h3><p class="tx">Находим, где теряются люди, и чиним</p></div>
   <div class="card hot"><p class="eb">Если воронки нет</p><h3>Создаём с нуля</h3><p class="tx">Мини-продукт за 1–3 тыс. ₽, бот и прогрев</p></div>
@@ -316,7 +319,7 @@
   <div class="card"><h3>Публикации</h3><p class="tx">Сначала в пробные Reels. Залетел, переносим в ленту</p></div>
   <div class="card hot"><h3>Кодовое слово и воронка</h3></div>
  </div>
- <p class="note">→ От вас только экспертиза и согласование</p>
+ <p class="note">→ От вас только <span class="ac">экспертиза и согласование</span></p>
 </div></section>
 
 <section class="s g3"><div class="w rise">
@@ -334,7 +337,7 @@
  <div class="day">
   <div style="display:flex;flex-direction:column;gap:22px">
    <p class="pill">Кейс · один день Алины</p>
-   <h2>Так выглядит Instagram, <span class="dim">когда система работает</span></h2>
+   <h2>Так выглядит Instagram, <span class="dim">когда система</span> <span class="ac">работает</span></h2>
   </div>
   <div class="phone"><img src="${M}notif.webp" alt="Запись экрана: уведомления Instagram листаются" loading="lazy"></div>
   <img class="collage" src="${M}collage.jpg" alt="Счётчик уведомлений Instagram в течение дня">
@@ -343,7 +346,7 @@
 
 <section class="s case"><div class="w rise">
  <p class="pill">Кейс · турагент Алина</p>
- <h2>14 Reels за 5 дней. <span class="dim">Вот что получилось</span></h2>
+ <h2>14 Reels <span class="ac">за 5 дней</span>. <span class="dim">Вот что получилось</span></h2>
  <div class="g c4">
   <div class="card hot"><p class="bn">225 000</p><p class="bl">просмотров</p></div>
   <div class="card"><p class="bn">3 194</p><p class="bl">кодовых слова</p></div>
@@ -358,7 +361,7 @@
   <div style="display:flex;flex-direction:column;gap:22px">
    <p class="pill">Дашборд</p>
    <h2>Понедельник, 10 утра. <span class="dim">Открываете дашборд</span></h2>
-   <p class="note">→ Вы ничего не снимали. Оплаты пришли сами</p>
+   <p class="note">→ Вы ничего не снимали. <span class="ac">Оплаты пришли сами</span></p>
    <p class="small">Пример интерфейса, цифры условные</p>
   </div>
   <div class="dash">
@@ -380,7 +383,7 @@
 </div></section>
 
 <section class="s dk"><div class="w rise">
- <h2>Другие продают вам просмотры. <span class="dim">Мы продаём систему, которая окупает себя</span></h2>
+ <h2>Другие продают вам просмотры. <span class="dim">Мы продаём систему, которая</span> <span class="ac">окупает себя</span></h2>
  <div class="g c2">
   <div class="card"><h3 class="dim">Обычно продают</h3><ul class="ticks"><li>Подписчиков</li><li>Охваты</li><li>Скрины статистики</li></ul></div>
   <div class="card hot"><h3>Мы даём</h3><ul class="ticks"><li>Окупаемость с первых продаж</li><li>Растущую базу клиентов</li><li>Ноль вашего времени</li></ul></div>
@@ -388,7 +391,7 @@
 </div></section>
 
 <section class="s g3 dk"><div class="w rise">
- <h2>Живой контент никуда не уходит. <span class="dim">Теперь вы снимаете его без напряга</span></h2>
+ <h2>Живой контент никуда не уходит. <span class="dim">Теперь вы снимаете его</span> <span class="ac">без напряга</span></h2>
  <div class="tl2">
   <div class="ln"><p class="lb">Ваш живой контент</p><div class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div></div>
   <div class="ln"><p class="lb">Система</p><div class="sys"></div></div>
@@ -408,17 +411,17 @@
    <div class="li"><p class="n">01</p><p class="t">Анализ аудитории и конкурентов</p></div>
    <div class="li"><p class="n">02</p><p class="t">Мини-продукт для первой покупки</p></div>
    <div class="li"><p class="n">03</p><p class="t">Воронка: кодовое слово и бот</p></div>
-   <div class="li on"><p class="n">04</p><p class="t">30–60 Reels + 30 каруселей</p></div>
+   <div class="li on"><p class="n">04</p><p class="t">30–60 Reels<span class="ac2">*</span> + 30 каруселей</p></div>
    <div class="li"><p class="n">05</p><p class="t">Выкладка в пробные, залёты в ленту</p></div>
    <div class="li"><p class="n">06</p><p class="t">Дашборд с лидами и выручкой</p></div>
   </div>
  </div>
- <p class="small">Гарантируем 30 Reels и 30 каруселей. Скорее всего сделаем больше, чтобы больше протестировать и быстрее выйти на нужный результат</p>
+ <p class="small"><span class="ac2">*</span> Гарантируем 30 Reels и 30 каруселей. Скорее всего сделаем больше, чтобы больше протестировать и быстрее выйти на нужный результат</p>
 </div></section>
 
 <section class="s g3"><div class="w rise">
  <p class="pill">Расчёт</p>
- <h2>Система окупается <span class="dim">за 30 продаж</span></h2>
+ <h2>Система окупается <span class="ac">за 30 продаж</span></h2>
  <div class="chain">
   <div class="card"><p class="cn">200 000</p><p class="cl">просмотров за месяц</p></div><span class="arr">→</span>
   <div class="card"><p class="cn">600</p><p class="cl">человек в боте</p></div><span class="arr">→</span>
@@ -431,8 +434,18 @@
  </div>
 </div></section>
 
+<section class="s g2 ny"><div class="w rise">
+ <div style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:center" class="nyw">
+  <img src="${M}ny.jpg" alt="Человек отдыхает на Новый год с оливье, а компьютер сам делает ролики" loading="lazy" style="width:100%;border-radius:28px;display:block">
+  <div style="display:flex;flex-direction:column;gap:24px">
+   <h2>Впереди Новый год. <span class="ac">Отдохните с близкими</span></h2>
+   <p class="lead">А система работает сама и готовит вам <b class="ac2">новых клиентов</b> на время после январских</p>
+  </div>
+ </div>
+</div></section>
+
 <section class="s final"><div class="w rise">
- <h1>Запустим систему <span class="dim">для вас?</span></h1>
+ <h1>Запустим систему <span class="ac">для вас?</span></h1>
  <p class="lead">Напишите, разберём вашу воронку и посчитаем окупаемость</p>
  <p class="nick">Telegram ${TG_NICK}</p>
  <a class="btn" href="${TG}" target="_blank" rel="noopener">Написать в Telegram →</a>
@@ -540,9 +553,12 @@
     var pd = root.querySelectorAll('.pdots i'), pv = root.querySelector('.pv'), nx = root.querySelector('.nx'), hint = root.querySelector('.hint');
     var cur = -1, opened = 0;
     function fit() {
-      var w = Math.min(window.innerWidth, 560) - 20, s = w / 1080;
+      // ширина экрана меняется при повороте телефона: пересчитываем всё заново и возвращаемся на текущий слайд
+      var vw = document.documentElement.clientWidth || window.innerWidth, vh = window.innerHeight;
+      var w = Math.min(vw - 20, 560, Math.round((vh - 110) * 1080 / 1350)), s = w / 1080;
       for (var i = 0; i < cws.length; i++) { cws[i].style.transform = 'scale(' + s + ')'; boxes[i].style.width = w + 'px'; boxes[i].style.height = (1350 * s) + 'px'; }
-      if (window.innerWidth > 560) for (var j = 0; j < cs.length; j++) { cs[j].style.flexBasis = window.innerWidth + 'px'; cs[j].style.display = 'flex'; cs[j].style.justifyContent = 'center'; }
+      for (var j = 0; j < cs.length; j++) { cs[j].style.flex = '0 0 ' + vw + 'px'; cs[j].style.width = vw + 'px'; cs[j].style.display = 'flex'; cs[j].style.justifyContent = 'center'; cs[j].style.padding = '0'; }
+      if (cur >= 0) { track.style.scrollSnapType = 'none'; track.scrollLeft = cur * vw; track.style.scrollSnapType = ''; }
     }
     function activate(i) {
       if (i === cur) return; cur = i;
@@ -567,7 +583,10 @@
       v.addEventListener('play', function () { vs.forEach(function (o) { if (o !== v) o.pause(); }); });
       v.addEventListener('click', function () { if (!v.getAttribute('src')) v.src = v.getAttribute('data-src'); });
     });
-    window.addEventListener('resize', fit);
+    var rt = null;
+    var refit = function () { clearTimeout(rt); rt = setTimeout(fit, 120); };
+    window.addEventListener('resize', refit);
+    window.addEventListener('orientationchange', function () { setTimeout(fit, 300); setTimeout(fit, 800); });
     fit(); activate(0);
   }
 
