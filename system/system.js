@@ -202,9 +202,7 @@
  <div class="day">
   <div style="display:flex;flex-direction:column;gap:28px">
    <p class="pill">Кейс · один день Алины</p>
-   <h2>Так выглядит Instagram, <span class="dim">когда система работает</span></h2>
-   <p class="cta-arrow">Смотрите запись →</p>
-  </div>
+   <h2>Так выглядит Instagram, <span class="dim">когда система работает</span></h2>  </div>
   <div class="phone"><video src="${M}notif.mp4" poster="${M}notif.jpg" autoplay muted loop playsinline preload="auto"></video></div>
   <img class="collage" src="${M}collage.jpg" alt="Счётчик уведомлений Instagram в течение дня" loading="lazy">
  </div>
