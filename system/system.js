@@ -336,7 +336,7 @@
    <p class="pill">Кейс · один день Алины</p>
    <h2>Так выглядит Instagram, <span class="dim">когда система работает</span></h2>
   </div>
-  <div class="phone"><video class="auto" data-src="${M}notif.mp4" poster="${M}notif.jpg" muted loop playsinline autoplay preload="none"></video></div>
+  <div class="phone"><img src="${M}notif.webp" alt="Запись экрана: уведомления Instagram листаются" loading="lazy"></div>
   <img class="collage" src="${M}collage.jpg" alt="Счётчик уведомлений Instagram в течение дня">
  </div>
 </div></section>
