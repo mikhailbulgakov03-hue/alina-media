@@ -102,6 +102,7 @@
 #ak-root .btn{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(140deg,#6A57E8 0%,#3B2FA6 100%);color:#fff;font-weight:700;font-size:22px;padding:20px 38px;border-radius:999px;box-shadow:0 18px 50px rgba(90,72,220,.45)}
 #ak-root .nick{font-size:34px;font-weight:800;color:var(--acc)}
 #ak-root .sticky{display:none}
+#ak-root .mb{display:none}
 #ak-root .swipe{display:none;font-size:13px;color:var(--mute)}
 #ak-root .rise{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 #ak-root .rise.in{opacity:1;transform:none}
@@ -172,6 +173,19 @@
  #ak-root .btn{width:100%;font-size:18px;padding:18px 20px}
  #ak-root .nick{font-size:26px}
  #ak-root .final{padding-bottom:110px}
+ #ak-root .dk{display:none!important}
+ #ak-root .mb{display:block}
+ #ak-root .s.hero{min-height:calc(100svh - 20px);display:flex;align-items:flex-end;padding:40px 20px 96px;background:radial-gradient(ellipse at 70% 10%,#4A38C2 0%,#0B0A14 62%)}
+ #ak-root .hero h1{font-size:46px;line-height:1.02}
+ #ak-root .hstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+ #ak-root .hstats div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px 10px;display:flex;flex-direction:column;gap:2px}
+ #ak-root .hstats b{font-size:20px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+ #ak-root .hstats span{font-size:11px;color:#B9B5CC}
+ #ak-root .note{display:none}
+ #ak-root .final .lead{display:none}
+ #ak-root .fr .v{display:none}
+ #ak-root .fr{padding:14px 18px}
+ #ak-root .s{padding:44px 20px}
  #ak-root .sticky{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483000;justify-content:center;align-items:center;gap:8px;padding:16px;border-radius:999px;background:linear-gradient(140deg,#6A57E8 0%,#3B2FA6 100%);color:#fff;font-weight:700;font-size:16px;box-shadow:0 12px 40px rgba(0,0,0,.5);transform:translateY(160%);transition:transform .35s ease}
  #ak-root .sticky.show{transform:none}
 }
@@ -183,7 +197,18 @@
   }
 
   var html = `
-<section class="s"><div class="w rise">
+<section class="s mb hero"><div class="w rise">
+ <p class="pill">AK|MEDIA · для экспертов</p>
+ <h1>Клиенты из Reels. <span class="dim">Без вашего времени</span></h1>
+ <p class="lead">Ролики, воронка и мини-продукт под ключ. Вы только согласовываете</p>
+ <div class="hstats">
+  <div><b>225 000</b><span>просмотров</span></div>
+  <div><b>3 194</b><span>кодовых слов</span></div>
+  <div><b>5 дней</b><span>кейс Алины</span></div>
+ </div>
+</div></section>
+
+<section class="s dk"><div class="w rise">
  <p class="pill">AK|MEDIA · система для экспертов</p>
  <h1>Откуда сегодня эксперту брать <span class="dim">новых клиентов?</span></h1>
  <div class="g c2">
@@ -193,7 +218,7 @@
  <p class="note">→ Контент сейчас главный рычаг роста</p>
 </div></section>
 
-<section class="s g2"><div class="w rise">
+<section class="s g2 dk"><div class="w rise">
  <h2>Но контент съедает время, <span class="dim">которого у вас нет</span></h2>
  <div class="g c4 steps">
   <div class="card"><p class="num">01</p><h3>Анализ конкурентов</h3></div>
@@ -208,12 +233,12 @@
  <p class="note">→ А ещё проект, ученики и запуски</p>
 </div></section>
 
-<section class="s g3"><div class="w rise">
+<section class="s g3 dk"><div class="w rise">
  <h1>Вы знаете, что нужно делать. <span class="dim">Просто на это нет времени</span></h1>
  <p class="note">→ Мы сделали систему, которая снимает этот выбор</p>
 </div></section>
 
-<section class="s"><div class="w rise">
+<section class="s dk"><div class="w rise">
  <p class="pill">Наше решение</p>
  <h1>Система контента, которая <span class="dim">без вашего времени приносит деньги</span></h1>
  <p class="lead">Считаем не просмотры, а окупаемость</p>
@@ -231,7 +256,7 @@
  <p class="note">→ Ваше время на это не тратится</p>
 </div></section>
 
-<section class="s"><div class="w rise">
+<section class="s dk"><div class="w rise">
  <p class="pill">Шаг 1</p>
  <h2>Разбираемся с воронкой <span class="dim">и продуктом</span></h2>
  <div class="g c2">
@@ -241,7 +266,7 @@
  <p class="note">→ Простая первая покупка ведёт к основному продукту</p>
 </div></section>
 
-<section class="s g2"><div class="w rise">
+<section class="s g2 dk"><div class="w rise">
  <p class="pill">Шаг 2</p>
  <h2>Делаем и выкладываем <span class="dim">контент на месяц</span></h2>
  <div class="g c2">
@@ -287,7 +312,7 @@
  <p class="note">→ Всё сделала система</p>
 </div></section>
 
-<section class="s g2"><div class="w rise">
+<section class="s g2 dk"><div class="w rise">
  <div class="dashw">
   <div style="display:flex;flex-direction:column;gap:22px">
    <p class="pill">Дашборд</p>
@@ -313,7 +338,7 @@
  </div>
 </div></section>
 
-<section class="s"><div class="w rise">
+<section class="s dk"><div class="w rise">
  <h2>Другие продают вам просмотры. <span class="dim">Мы продаём систему, которая окупает себя</span></h2>
  <div class="g c2">
   <div class="card"><h3 class="dim">Обычно продают</h3><ul class="ticks"><li>Подписчиков</li><li>Охваты</li><li>Скрины статистики</li></ul></div>
@@ -321,7 +346,7 @@
  </div>
 </div></section>
 
-<section class="s g3"><div class="w rise">
+<section class="s g3 dk"><div class="w rise">
  <h2>Живой контент никуда не уходит. <span class="dim">Теперь вы снимаете его без напряга</span></h2>
  <div class="tl2">
   <div class="ln"><p class="lb">Ваш живой контент</p><div class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div></div>
