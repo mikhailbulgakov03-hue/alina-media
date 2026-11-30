@@ -175,7 +175,7 @@
  #ak-root .final{padding-bottom:110px}
  #ak-root .dk{display:none!important}
  #ak-root .mb{display:block}
- #ak-root .s.hero{min-height:calc(100svh - 20px);display:flex;align-items:flex-end;padding:40px 20px 96px;background:radial-gradient(ellipse at 70% 10%,#4A38C2 0%,#0B0A14 62%)}
+ #ak-root .s.hero{min-height:82svh;display:flex;align-items:flex-end;padding:40px 20px 96px;background:radial-gradient(ellipse at 70% 10%,#4A38C2 0%,#0B0A14 62%)}
  #ak-root .hero h1{font-size:46px;line-height:1.02}
  #ak-root .hstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
  #ak-root .hstats div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px 10px;display:flex;flex-direction:column;gap:2px}
@@ -296,7 +296,7 @@
    <h2>Так выглядит Instagram, <span class="dim">когда система работает</span></h2>
   </div>
   <div class="phone"><video class="auto" data-src="${M}notif.mp4" poster="${M}notif.jpg" muted loop playsinline autoplay preload="none"></video></div>
-  <img class="collage" src="${M}collage.jpg" alt="Счётчик уведомлений Instagram в течение дня" loading="lazy">
+  <img class="collage" src="${M}collage.jpg" alt="Счётчик уведомлений Instagram в течение дня">
  </div>
 </div></section>
 
