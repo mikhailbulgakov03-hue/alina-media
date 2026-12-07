@@ -76,15 +76,15 @@ font-family:Manrope,system-ui,sans-serif;background:var(--g);color:var(--c);font
 <h1>Как я путешествую в 2&nbsp;раза дешевле</h1>\
 <div class="deals">\
 <div class="deal"><div class="k">✈️ Перелёт, в любой день</div><div class="old">105&nbsp;000&nbsp;₽ ($1&nbsp;050)</div><div class="new">50&nbsp;000&nbsp;₽ <small>($500)</small></div></div>\
-<div class="deal"><div class="k">🏨 Отель 5★ в Эмиратах</div><div class="old">570&nbsp;000&nbsp;₽ ($5&nbsp;700)</div><div class="new">270&nbsp;000&nbsp;₽ <small>($2&nbsp;700)</small></div></div>\
+<div class="deal"><div class="k">🏨 Отель 5★ в Эмиратах</div><div class="old">500&nbsp;000&nbsp;₽ ($5&nbsp;000)</div><div class="new">270&nbsp;000&nbsp;₽ <small>($2&nbsp;700)</small></div></div>\
 </div>\
 <p class="lead">И другие секреты профессионала в этом видео<b>Обязательно сначала посмотри его 👇</b></p>\
 <div class="video"><video id="al-video" controls playsinline preload="metadata" poster="' + CFG.poster + '"><source src="' + CFG.video + '" type="video/mp4"><source src="' + CFG.video2 + '" type="video/mp4"></video></div>\
 <div class="sys">\
 <p class="q">Хотите собрать такую поездку сами?</p>\
-<div class="n">📘 Пошаговая система турагента «Путешествуй выгоднее»</div>\
-<ul><li>Куда и когда лететь, календарь на 12 месяцев</li><li>Билеты в 2 раза дешевле</li><li>~90 проверенных отелей, где я была сама</li><li>Связь и оплата за границей</li><li>Памятки по 14 городам</li><li>Аэропорт и что делать, если что-то пошло не так</li></ul>\
-<a class="btn btn-sys" id="al-sys" href="' + sysUrl + '" target="_blank" rel="noopener">📘 Хочу систему</a>\
+<div class="n">📘 Гайд турагента «Премиум-отпуск без&nbsp;переплаты»</div>\
+<ul><li>Куда и когда лететь, календарь на 12 месяцев</li><li>Чек-лист проверки отеля</li><li>Тур или агрегаторы, сравнение на реальных примерах</li><li>Билеты в 2 раза дешевле и чартеры, которых нет на Авиасейлс</li><li>Связь и оплата за границей</li><li>Что делать, если что-то пошло не так</li></ul>\
+<a class="btn btn-sys" id="al-sys" href="' + sysUrl + '" target="_blank" rel="noopener">📘 Забрать гайд</a>\
 </div>\
 <div class="mat"><a class="btn btn-mat" id="al-mat" href="' + matUrl + '" target="_blank" rel="noopener">Материалы из Reels</a></div>\
 </div>\
@@ -92,6 +92,7 @@ font-family:Manrope,system-ui,sans-serif;background:var(--g);color:var(--c);font
 </div>';
 
   function mount() {
+    document.title = 'Премиум-отпуск без переплаты · Алина, турагент';
     var root = document.getElementById('al-root');
     if (!root) { root = document.createElement('div'); root.id = 'al-root'; document.body.appendChild(root); }
     if (!document.getElementById('al-fonts')) {
