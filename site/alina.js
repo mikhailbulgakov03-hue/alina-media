@@ -9,7 +9,7 @@
     poster: 'https://mikhailbulgakov03-hue.github.io/alina-media/site/guide_ic.jpg',
     face: 'https://mikhailbulgakov03-hue.github.io/alina-media/site/face.jpg',
     priceAt: 401,                                                              // секунда призыва «Забрать гайд по кнопке» (цены в ролике нет)
-    systemBot: 'https://t.me/alinaablokhina_guide_bot?start=site',
+    systemBot: 'https://t.me/alinaa_travel_bot?start=site',
     materials: {                                                              // материал по слову из ссылки ?w=
       vtornik: 'https://drive.google.com/drive/folders/1m3R1DmpgZesGlxuvG5FlqwlnnoG-PZUX?usp=sharing',
       _default: 'https://drive.google.com/drive/folders/1m3R1DmpgZesGlxuvG5FlqwlnnoG-PZUX?usp=sharing'
